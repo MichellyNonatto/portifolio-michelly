@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "media.licdn.com",
-        pathname: "/dms/image/**",
+        hostname: "avatars.githubusercontent.com",
+        pathname: "/u/*",
       },
     ],
   },
