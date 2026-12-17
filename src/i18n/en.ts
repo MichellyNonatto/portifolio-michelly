@@ -20,6 +20,20 @@ export const en = {
       { label: "Contact", id: "contact" },
     ],
   },
+  seo: {
+    title: "Michelly Coelho | Software Engineer & AI Integrator",
+    description:
+      "Professional portfolio of Michelly Coelho, also known as Michelly Nonatto and Michelly Nonato. Software Engineer and AI Integrator.",
+    keywords: [
+      "Michelly Coelho",
+      "Michelly Nonatto",
+      "Michelly Nonato",
+      "software engineer",
+      "AI integrator",
+    ],
+    personAlternateNames: ["Michelly Nonatto", "Michelly Nonato", "Michelly Coelho"],
+    jobTitle: "Software Engineer and AI Integrator",
+  },
   profile: {
     headline: {
       pre: "Create smart",

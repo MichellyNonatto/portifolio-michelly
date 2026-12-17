@@ -21,6 +21,20 @@ export const ptBr = {
       { label: "Contato", id: "contact" },
     ],
   },
+  seo: {
+    title: "Michelly Coelho | Engenheira de Software e Integradora de IA",
+    description:
+      "Portfólio profissional de Michelly Coelho. Engenheira de software e integradora de IA.",
+    keywords: [
+      "Michelly Coelho",
+      "Michelly Nonatto",
+      "Michelly Nonato",
+      "engenheira de software",
+      "integradora de IA",
+    ],
+    personAlternateNames: ["Michelly Nonatto", "Michelly Nonato", "Michelly Coelho"],
+    jobTitle: "Engenheira de Software e Integradora de IA",
+  },
   profile: {
     headline: {
       pre: "Criando",

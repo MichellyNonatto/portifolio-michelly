@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { getLocale } from "@/i18n";
+import { getDictionary } from "@/i18n";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 export const instant = false;
@@ -22,17 +23,50 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Michelly Coelho | Software Engineer & AI Integrator",
-  description: "Portfólio de Michelly Coelho, Software Engineer & AI Integrator.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { dictionary } = await getDictionary();
+
+  return {
+    metadataBase: new URL(siteConfig.siteUrl),
+    title: dictionary.seo.title,
+    description: dictionary.seo.description,
+    keywords: [...dictionary.seo.keywords],
+    alternates: {
+      canonical: "/",
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+      },
+    },
+    openGraph: {
+      type: "website",
+      url: "/",
+      title: dictionary.seo.title,
+      description: dictionary.seo.description,
+      siteName: dictionary.header.brand.name,
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
+  const { locale, dictionary } = await getDictionary();
+  const personStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: dictionary.header.brand.name,
+    alternateName: dictionary.seo.personAlternateNames,
+    jobTitle: dictionary.seo.jobTitle,
+    url: siteConfig.siteUrl,
+  };
 
   return (
     <html
@@ -40,6 +74,12 @@ export default async function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface font-sans text-on-surface">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personStructuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header />
         {children}
         <Footer />
